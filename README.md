@@ -2,6 +2,8 @@
 
 Vocab trainer to learn Finnish. Plain HTML, CSS and JavaScript with no build step.
 
+**Open the app: https://sami-raboun.github.io/vocab-trainer/**
+
 Words are stored in IndexedDB in your browser and never leave the device unless you export them.
 
 ## Run it
