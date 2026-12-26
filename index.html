@@ -76,7 +76,7 @@
       </header>
       <section class="card">
         <h1 id="card-word" lang="fi" tabindex="-1"></h1>
-        <div id="card-answer" tabindex="-1" hidden>
+        <div id="card-answer" lang="de" tabindex="-1" hidden>
           <p id="card-meaning"></p>
           <p id="card-notes"></p>
         </div>
@@ -141,6 +141,7 @@
           <input
             class="field"
             name="meaning"
+            lang="de"
             required
             pattern=".*\S.*"
             title="Enter the meaning"
@@ -151,7 +152,7 @@
         </label>
         <label>
           <span>Notes <small>optional</small></span>
-          <textarea class="field" name="notes" rows="3"></textarea>
+          <textarea class="field" name="notes" lang="de" rows="3"></textarea>
         </label>
         <button id="delete-word" class="text-button danger" type="button">Delete word</button>
       </form>

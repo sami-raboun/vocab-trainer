@@ -55,7 +55,9 @@ function wordRow(word) {
   const text = element('span');
   const name = element('strong', word.word);
   name.lang = 'fi';
-  text.append(name, element('small', word.meaning));
+  const meaning = element('small', word.meaning);
+  meaning.lang = 'de';
+  text.append(name, meaning);
 
   const row = element('button', '', 'word-row');
   row.type = 'button';
