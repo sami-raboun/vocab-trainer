@@ -1,2 +1,28 @@
 # vocab-trainer
-Vocab trainer to learn Finnish
+
+Vocab trainer to learn Finnish. Plain HTML, CSS and JavaScript with no build step.
+
+Words are stored in IndexedDB in your browser and never leave the device unless you export them.
+
+## Run it
+
+```sh
+npm start   # http://localhost:8123
+npm test    # training and backup rules
+```
+
+There is nothing to install. `npm start` needs Python 3.
+
+## How training works
+
+- **All words**: every word, shuffled.
+- **New**: words you have never trained.
+- **Struggling**: a wrong answer puts a word here. Two right answers in a row take it out.
+
+## Code
+
+- `js/training.js`: training rules
+- `js/backup.js`: JSON export and import format
+- `js/db.js`: IndexedDB storage
+- `js/app.js`: user interface
+- `vendor/idb`: [idb](https://github.com/jakearchibald/idb) 8.0.4, copied from npm

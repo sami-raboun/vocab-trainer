@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { parseBackup, toBackup, wordsToImport } from '../js/backup.js';
+import { applyAnswer, createWord, shuffle, wordsForMode } from '../js/training.js';
+
+const make = (word = 'järvi') => createWord({ word, meaning: 'lake' });
+
+test('a wrong answer puts a word in the struggling bucket', () => {
+  const word = applyAnswer(make(), false);
+  assert.equal(word.struggling, true);
+  assert.equal(word.attempts, 1);
+});
+
+test('two right answers in a row take it out again', () => {
+  let word = applyAnswer(make(), false);
+  word = applyAnswer(word, true);
+  assert.equal(word.struggling, true);
+  word = applyAnswer(word, true);
+  assert.equal(word.struggling, false);
+});
+
+test('a wrong answer in between restarts the count', () => {
+  let word = make();
+  for (const isRight of [false, true, false, true]) word = applyAnswer(word, isRight);
+  assert.equal(word.struggling, true);
+});
+
+test('a word that is right the first time never enters the bucket', () => {
+  assert.equal(applyAnswer(make(), true).struggling, false);
+});
+
+test('modes select the right words', () => {
+  const fresh = make('uusi');
+  const known = applyAnswer(make('talo'), true);
+  const hard = applyAnswer(make('yö'), false);
+  const words = [fresh, known, hard];
+  assert.deepEqual(wordsForMode(words, 'all'), words);
+  assert.deepEqual(wordsForMode(words, 'new'), [fresh]);
+  assert.deepEqual(wordsForMode(words, 'struggling'), [hard]);
+});
+
+test('shuffle keeps every item and leaves the input alone', () => {
+  const items = [1, 2, 3, 4, 5];
+  assert.deepEqual(shuffle(items).sort(), [1, 2, 3, 4, 5]);
+  assert.deepEqual(items, [1, 2, 3, 4, 5]);
+});
+
+test('a backup survives export and import', () => {
+  const words = [make('äiti'), applyAnswer(make('yö'), false)];
+  assert.deepEqual(parseBackup(toBackup(words)), words);
+});
+
+test('bad backups are rejected', () => {
+  assert.throws(() => parseBackup('nope'), /valid JSON/);
+  assert.throws(() => parseBackup('null'), /backup from this app/);
+  assert.throws(() => parseBackup('{"words":[]}'), /backup from this app/);
+  assert.throws(() => parseBackup(toBackup([make(), { ...make(), meaning: ' ' }])), /Word 2/);
+  assert.throws(() => parseBackup(toBackup([{ ...make(), attempts: -1 }])), /Word 1/);
+});
+
+test('import adds missing words and never overwrites newer progress', () => {
+  const old = createWord({ word: 'kala', meaning: 'fish' }, new Date('2026-01-01'));
+  const newer = applyAnswer(old, true, new Date('2026-02-01'));
+  const other = make('susi');
+  assert.deepEqual(wordsToImport([newer], [old, other]), [other]);
+  assert.deepEqual(wordsToImport([old], [newer]), [newer]);
+});

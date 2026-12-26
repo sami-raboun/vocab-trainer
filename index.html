@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sanasto</title>
+    <meta name="description" content="Collect Finnish words and train them." />
+    <meta name="theme-color" content="#edf3f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1a26" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Sanasto" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <!-- Words -->
+    <main id="words-screen" class="screen" hidden>
+      <header class="screen-header">
+        <h1>Words</h1>
+        <button id="open-backup" class="text-button" type="button">Backup</button>
+      </header>
+
+      <input
+        id="search"
+        class="field"
+        type="search"
+        placeholder="Search"
+        aria-label="Search words"
+        autocapitalize="none"
+        autocomplete="off"
+      />
+      <ul id="word-list" class="word-list"></ul>
+      <p id="no-matches" class="quiet" hidden>No words match your search.</p>
+
+      <div id="words-empty" class="empty" hidden>
+        <img src="icons/icon.svg" alt="" width="96" height="96" />
+        <h2>Add your first word</h2>
+        <p>Save Finnish words as you meet them, then train them here.</p>
+      </div>
+
+      <button id="add-word" class="button primary add-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Add word
+      </button>
+    </main>
+
+    <!-- Choose what to train -->
+    <main id="train-screen" class="screen" hidden>
+      <header class="screen-header"><h1>Train</h1></header>
+      <div class="modes">
+        <button class="mode" type="button" data-mode="all">
+          <span><strong>All words</strong><small>Everything, shuffled</small></span>
+          <span class="count"></span>
+        </button>
+        <button class="mode" type="button" data-mode="new">
+          <span><strong>New</strong><small>Not trained yet</small></span>
+          <span class="count"></span>
+        </button>
+        <button class="mode struggling" type="button" data-mode="struggling">
+          <span><strong>Struggling</strong><small>Get one right twice in a row to clear it</small></span>
+          <span class="count"></span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Training session -->
+    <main id="session-screen" class="session" hidden>
+      <header class="session-header">
+        <button id="stop-session" class="icon-button" type="button" aria-label="Stop training">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <progress id="session-progress" aria-label="Progress"></progress>
+        <span id="session-count"></span>
+      </header>
+      <section class="card">
+        <h1 id="card-word" lang="fi" tabindex="-1"></h1>
+        <div id="card-answer" tabindex="-1" hidden>
+          <p id="card-meaning"></p>
+          <p id="card-notes"></p>
+        </div>
+      </section>
+      <div class="session-actions">
+        <button id="reveal" class="button primary" type="button">Show meaning</button>
+        <button id="answer-wrong" class="button wrong" type="button" hidden>Wrong</button>
+        <button id="answer-right" class="button right" type="button" hidden>Right</button>
+      </div>
+    </main>
+
+    <!-- Session result -->
+    <main id="result-screen" class="session" hidden>
+      <section class="result">
+        <img src="icons/icon.svg" alt="" width="96" height="96" />
+        <h1 id="result-title" tabindex="-1"></h1>
+        <p id="result-text"></p>
+      </section>
+      <div class="session-actions stacked">
+        <button id="train-missed" class="button primary" type="button"></button>
+        <button id="finish" class="button" type="button">Done</button>
+      </div>
+    </main>
+
+    <nav id="tabs" class="tabs" aria-label="Main">
+      <button type="button" data-tab="words">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" /></svg>
+        Words
+      </button>
+      <button type="button" data-tab="train">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v12H4zM8 8V4h12v12h-4" /></svg>
+        Train
+      </button>
+    </nav>
+
+    <!-- Add or edit a word. The buttons sit at the top so the phone keyboard never covers them. -->
+    <dialog id="word-dialog" aria-labelledby="word-dialog-title">
+      <form id="word-form">
+        <header class="dialog-header">
+          <button class="text-button" type="button" data-close>Cancel</button>
+          <h2 id="word-dialog-title"></h2>
+          <button class="text-button strong" type="submit">Save</button>
+        </header>
+        <label>
+          Finnish word
+          <input
+            class="field"
+            name="word"
+            lang="fi"
+            required
+            pattern=".*\S.*"
+            title="Enter a word"
+            autocapitalize="none"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="next"
+          />
+        </label>
+        <label>
+          Meaning
+          <input
+            class="field"
+            name="meaning"
+            required
+            pattern=".*\S.*"
+            title="Enter the meaning"
+            autocapitalize="none"
+            autocomplete="off"
+            enterkeyhint="done"
+          />
+        </label>
+        <label>
+          <span>Notes <small>optional</small></span>
+          <textarea class="field" name="notes" rows="3"></textarea>
+        </label>
+        <button id="delete-word" class="text-button danger" type="button">Delete word</button>
+      </form>
+    </dialog>
+
+    <dialog id="backup-dialog" aria-labelledby="backup-title">
+      <header class="dialog-header">
+        <span></span>
+        <h2 id="backup-title">Backup</h2>
+        <button class="text-button strong" type="button" data-close>Done</button>
+      </header>
+      <p>Your words are stored only on this device. Export a file now and then to keep them safe.</p>
+      <p id="last-export" class="quiet"></p>
+      <button id="export" class="button primary" type="button">Export words</button>
+      <button id="import" class="button" type="button">Import a backup</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden />
+      <p id="backup-message" role="status"></p>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden>
+      <span></span>
+      <button class="text-button" type="button">Undo</button>
+    </div>
+  </body>
+</html>
