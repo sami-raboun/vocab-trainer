@@ -169,16 +169,6 @@ small,
   color: var(--porcelain);
 }
 
-.button.wrong {
-  border-color: transparent;
-  background: var(--blush);
-}
-
-.button.right {
-  border-color: transparent;
-  background: var(--celadon);
-}
-
 .button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -471,7 +461,6 @@ textarea.field {
   flex-direction: column;
   height: 100dvh;
   padding-top: calc(16px + env(safe-area-inset-top));
-  padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
 .session-header {
@@ -563,18 +552,58 @@ progress::-moz-progress-bar {
   white-space: pre-line;
 }
 
+/* A bar at the bottom edge, like the tabs. Colour rises from below, like the mist. */
 .session-actions {
   display: flex;
-  gap: 12px;
-  padding-top: 16px;
+  margin: 0 calc(-1 * var(--gutter));
+  border-top: 1px solid var(--line);
 }
 
-.session-actions .button {
-  min-height: 64px;
+.action {
+  --glow: var(--mist);
+  position: relative;
+  flex: 1;
+  min-height: calc(92px + env(safe-area-inset-bottom));
+  padding: 0 var(--gutter) env(safe-area-inset-bottom);
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.action::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(85% 125% at 50% 100%, var(--glow) 15%, transparent);
+}
+
+.action.wrong {
+  --glow: var(--blush);
+}
+
+.action.right {
+  --glow: var(--celadon);
+  border-left: 1px solid var(--line);
+}
+
+.action.plain {
+  --glow: transparent;
+}
+
+.action:focus-visible {
+  outline-offset: -8px;
 }
 
 .session-actions.stacked {
   flex-direction: column;
+}
+
+.stacked .action:not(:last-child) {
+  min-height: 92px;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .result {
@@ -740,6 +769,7 @@ label .field[name='word'] {
 
 .button,
 .add-button,
+.action,
 .word-row,
 .mode {
   transition:
@@ -752,6 +782,7 @@ label .field[name='word'] {
   transform: scale(0.97);
 }
 
+.action:active,
 .word-row:active,
 .mode:active:enabled,
 .text-button:active {
@@ -820,8 +851,12 @@ progress::-webkit-progress-value {
   animation-delay: 130ms;
 }
 
-.session-actions .button {
+.action {
   animation: fade 300ms ease-out;
+}
+
+.action::before {
+  animation: appear 700ms var(--ease);
 }
 
 .sunrise .horizon {
