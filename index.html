@@ -21,18 +21,29 @@
     <main id="words-screen" class="screen" hidden>
       <header class="screen-header">
         <h1>Words</h1>
-        <button id="open-backup" class="text-button" type="button">Backup</button>
+        <button class="icon-button" type="button" popovertarget="menu" aria-label="More">
+          <svg class="icon dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h0M12 12h0M19 12h0" /></svg>
+        </button>
       </header>
+      <div id="menu" class="menu" popover>
+        <button id="open-backup" type="button">Backup</button>
+      </div>
 
-      <input
-        id="search"
-        class="field"
-        type="search"
-        placeholder="Search"
-        aria-label="Search words"
-        autocapitalize="none"
-        autocomplete="off"
-      />
+      <div id="search-box" class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM15.3 15.3L20 20" /></svg>
+        <input
+          id="search"
+          class="field"
+          type="search"
+          placeholder="Search Finnish or German"
+          aria-label="Search Finnish or German"
+          autocapitalize="none"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+      </div>
       <ul id="word-list" class="word-list"></ul>
       <p id="no-matches" class="quiet" hidden>No words match your search.</p>
 

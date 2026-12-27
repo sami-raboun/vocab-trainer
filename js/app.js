@@ -40,12 +40,12 @@ for (const button of document.querySelectorAll('[data-close]')) {
 function renderWords() {
   const query = $('#search').value.trim().toLowerCase();
   const matches = words
-    .filter(({ word, meaning, notes }) =>
-      [word, meaning, notes].some((text) => text.toLowerCase().includes(query)),
+    .filter(({ word, meaning }) =>
+      [word, meaning].some((text) => text.toLowerCase().includes(query)),
     )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-  $('#search').hidden = words.length === 0;
+  $('#search-box').hidden = words.length === 0;
   $('#words-empty').hidden = words.length > 0;
   $('#no-matches').hidden = words.length === 0 || matches.length > 0;
   $('#word-list').hidden = matches.length === 0;
@@ -279,6 +279,7 @@ $('#finish').addEventListener('click', () => {
 // ---------- Backup ----------
 
 $('#open-backup').addEventListener('click', () => {
+  $('#menu').hidePopover();
   renderBackup();
   $('#backup-dialog').showModal();
 });
