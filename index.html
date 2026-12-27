@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Sanasto</title>
     <meta name="description" content="Collect Finnish words and train them." />
-    <meta name="theme-color" content="#edf3f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1a26" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11171a" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="Sanasto" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="js/app.js"></script>
   </head>
@@ -35,15 +37,14 @@
       <p id="no-matches" class="quiet" hidden>No words match your search.</p>
 
       <div id="words-empty" class="empty" hidden>
-        <img src="icons/icon.svg" alt="" width="96" height="96" />
-        <h2>Add your first word</h2>
-        <p>Save Finnish words as you meet them, then train them here.</p>
+        <svg class="sunrise" viewBox="0 0 160 92" aria-hidden="true">
+          <svg width="160" height="70"><circle cx="80" cy="70" r="36" /></svg>
+          <path class="horizon" d="M8 70h144" />
+          <path class="ripple" d="M48 80h64M66 90h28" />
+        </svg>
+        <h2>Your first word</h2>
+        <p>Tap + to save a Finnish word, then train it whenever you like.</p>
       </div>
-
-      <button id="add-word" class="button primary add-button" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        Add word
-      </button>
     </main>
 
     <!-- Choose what to train -->
@@ -69,7 +70,7 @@
     <main id="session-screen" class="session" hidden>
       <header class="session-header">
         <button id="stop-session" class="icon-button" type="button" aria-label="Stop training">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
         <progress id="session-progress" aria-label="Progress"></progress>
         <span id="session-count"></span>
@@ -91,7 +92,11 @@
     <!-- Session result -->
     <main id="result-screen" class="session" hidden>
       <section class="result">
-        <img src="icons/icon.svg" alt="" width="96" height="96" />
+        <svg class="sunrise" viewBox="0 0 160 92" aria-hidden="true">
+          <svg width="160" height="70"><circle cx="80" cy="70" r="36" /></svg>
+          <path class="horizon" d="M8 70h144" />
+          <path class="ripple" d="M48 80h64M66 90h28" />
+        </svg>
         <h1 id="result-title" tabindex="-1"></h1>
         <p id="result-text"></p>
       </section>
@@ -102,14 +107,11 @@
     </main>
 
     <nav id="tabs" class="tabs" aria-label="Main">
-      <button type="button" data-tab="words">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" /></svg>
-        Words
+      <button type="button" data-tab="words"><span>Words</span></button>
+      <button id="add-word" class="add-button" type="button" aria-label="Add word">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       </button>
-      <button type="button" data-tab="train">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v12H4zM8 8V4h12v12h-4" /></svg>
-        Train
-      </button>
+      <button type="button" data-tab="train"><span>Train</span></button>
     </nav>
 
     <!-- Add or edit a word. The buttons sit at the top so the phone keyboard never covers them. -->
@@ -117,7 +119,7 @@
       <form id="word-form">
         <header class="dialog-header">
           <button class="text-button" type="button" data-close>Cancel</button>
-          <h2 id="word-dialog-title"></h2>
+          <h2 id="word-dialog-title" tabindex="-1" autofocus></h2>
           <button class="text-button strong" type="submit">Save</button>
         </header>
         <label>
@@ -161,7 +163,7 @@
     <dialog id="backup-dialog" aria-labelledby="backup-title">
       <header class="dialog-header">
         <span></span>
-        <h2 id="backup-title">Backup</h2>
+        <h2 id="backup-title" tabindex="-1" autofocus>Backup</h2>
         <button class="text-button strong" type="button" data-close>Done</button>
       </header>
       <p>Your words are stored only on this device. Export a file now and then to keep them safe.</p>

@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#17456b"/>
-  <circle cx="256" cy="256" r="112" fill="#f5a742"/>
-  <rect y="272" width="512" height="240" fill="#17456b"/>
-  <rect x="112" y="292" width="288" height="22" rx="11" fill="#dcebf5"/>
-  <rect x="160" y="336" width="192" height="22" rx="11" fill="#8dbbdb"/>
-  <rect x="208" y="380" width="96" height="22" rx="11" fill="#5b93bb"/>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#dbe5e7"/>
+      <stop offset="0.6" stop-color="#f5ece7"/>
+      <stop offset="0.6" stop-color="#e3eaea"/>
+      <stop offset="1" stop-color="#f3f4f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <path d="M160 307a96 96 0 0 1 192 0z" fill="#d99a83"/>
+  <g stroke="#1c2629" stroke-width="6" stroke-linecap="round">
+    <path d="M104 307h304"/>
+    <path d="M188 341h136" opacity="0.5"/>
+    <path d="M224 373h64" opacity="0.28"/>
+  </g>
 </svg>

@@ -21,6 +21,7 @@ function show(screen) {
     else tab.removeAttribute('aria-current');
   }
   hideToast();
+  $('#word-list').classList.add('entering');
   if (screen === 'words') renderWords();
   if (screen === 'train') renderModes();
   window.scrollTo(0, 0);
@@ -51,7 +52,14 @@ function renderWords() {
   $('#word-list').replaceChildren(...matches.map(wordRow));
 }
 
-function wordRow(word) {
+/** Updates the list in place, without replaying its entrance. */
+function refreshWords() {
+  $('#word-list').classList.remove('entering');
+  renderWords();
+  renderModes();
+}
+
+function wordRow(word, index) {
   const text = element('span');
   const name = element('strong', word.word);
   name.lang = 'fi';
@@ -67,6 +75,7 @@ function wordRow(word) {
   row.addEventListener('click', () => openWordDialog(word));
 
   const item = element('li');
+  item.style.setProperty('--order', Math.min(index, 10));
   item.append(row);
   return item;
 }
@@ -90,7 +99,7 @@ function openWordDialog(word) {
   if (!word) elements.word.focus();
 }
 
-$('#search').addEventListener('input', renderWords);
+$('#search').addEventListener('input', refreshWords);
 $('#add-word').addEventListener('click', () => openWordDialog());
 
 // "Next" on the phone keyboard should move on instead of submitting early.
@@ -125,7 +134,9 @@ $('#word-form').addEventListener('submit', async (event) => {
   }
   replaceWord(word);
   if (!existing) $('#search').value = '';
-  renderWords();
+  refreshWords();
+  // On the Train screen the new word isn't visible, so say that it was saved.
+  if ($('#words-screen').hidden) showToast(`Added “${word.word}”`);
   // Ask the browser not to clear the words when it runs low on space.
   navigator.storage?.persist?.();
 });
@@ -140,11 +151,11 @@ $('#delete-word').addEventListener('click', async () => {
     return;
   }
   words = words.filter(({ id }) => id !== word.id);
-  renderWords();
+  refreshWords();
   showToast(`Deleted “${word.word}”`, async () => {
     await saveWord(word);
     replaceWord(word);
-    renderWords();
+    refreshWords();
   });
 });
 
@@ -178,7 +189,10 @@ function renderCard() {
   $('#session-progress').max = queue.length;
   $('#session-progress').value = index;
   $('#session-count').textContent = `${index + 1} / ${queue.length}`;
-  $('#card-word').textContent = word.word;
+  // A new element each time, so that every word fades in.
+  $('#card-word').replaceChildren(element('span', word.word));
+  const longest = Math.max(...word.word.split(/\s+/).map((part) => part.length));
+  $('#card-word').style.setProperty('--longest', longest);
   $('#card-meaning').textContent = word.meaning;
   $('#card-notes').textContent = word.notes;
   $('#card-notes').hidden = !word.notes;
@@ -311,7 +325,7 @@ $('#import-file').addEventListener('change', async (event) => {
     const incoming = wordsToImport(words, parseBackup(await file.text()));
     await saveWords(incoming);
     words = await loadWords();
-    renderWords();
+    refreshWords();
     renderBackup(
       incoming.length ? `Imported ${countWords(incoming.length)}.` : 'You already have all of these words.',
     );

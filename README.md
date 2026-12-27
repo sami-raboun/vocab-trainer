@@ -27,4 +27,5 @@ There is nothing to install. `npm start` needs Python 3.
 - `js/backup.js`: JSON export and import format
 - `js/db.js`: IndexedDB storage
 - `js/app.js`: user interface
+- `fonts`: [Newsreader](https://github.com/productiontype/Newsreader) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), both under the Open Font License
 - `vendor/idb`: [idb](https://github.com/jakearchibald/idb) 8.0.4, copied from npm
