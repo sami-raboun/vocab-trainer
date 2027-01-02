@@ -17,17 +17,17 @@ export function parseBackup(text) {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error("That file isn't valid JSON.");
+    throw new Error('Diese Datei enthält kein gültiges JSON.');
   }
   if (data?.app !== APP || !Array.isArray(data.words)) {
-    throw new Error("That file isn't a backup from this app.");
+    throw new Error('Diese Datei ist keine Sicherung aus dieser App.');
   }
   if (data.version !== VERSION) {
-    throw new Error('That backup comes from a different version of this app.');
+    throw new Error('Diese Sicherung stammt aus einer anderen Version dieser App.');
   }
   return data.words.map((item, index) => {
     if (!isValidWord(item)) {
-      throw new Error(`Word ${index + 1} in that backup is damaged. Nothing was imported.`);
+      throw new Error(`Wort ${index + 1} in der Sicherung ist beschädigt. Es wurde nichts importiert.`);
     }
     return {
       id: item.id,

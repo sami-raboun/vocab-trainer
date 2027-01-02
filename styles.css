@@ -1233,6 +1233,7 @@ dialog .button {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 8px;
   min-height: 52px;
   margin-bottom: 32px;
 }

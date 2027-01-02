@@ -66,11 +66,11 @@ test('a backup survives export and import', () => {
 });
 
 test('bad backups are rejected', () => {
-  assert.throws(() => parseBackup('nope'), /valid JSON/);
-  assert.throws(() => parseBackup('null'), /backup from this app/);
-  assert.throws(() => parseBackup('{"words":[]}'), /backup from this app/);
-  assert.throws(() => parseBackup(toBackup([make(), { ...make(), meaning: ' ' }])), /Word 2/);
-  assert.throws(() => parseBackup(toBackup([{ ...make(), attempts: -1 }])), /Word 1/);
+  assert.throws(() => parseBackup('nope'), /gültiges JSON/);
+  assert.throws(() => parseBackup('null'), /Sicherung aus dieser App/);
+  assert.throws(() => parseBackup('{"words":[]}'), /Sicherung aus dieser App/);
+  assert.throws(() => parseBackup(toBackup([make(), { ...make(), meaning: ' ' }])), /Wort 2/);
+  assert.throws(() => parseBackup(toBackup([{ ...make(), attempts: -1 }])), /Wort 1/);
 });
 
 test('import adds missing words and never overwrites newer progress', () => {

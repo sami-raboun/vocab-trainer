@@ -111,8 +111,8 @@ function wordRow(word, index) {
   const row = element('button', '', 'word-row');
   row.type = 'button';
   row.append(text);
-  if (word.struggling) row.append(element('span', 'Struggling', 'tag struggling'));
-  else if (isNew(word)) row.append(element('span', 'New', 'tag'));
+  if (word.struggling) row.append(element('span', 'Schwierig', 'tag struggling'));
+  else if (isNew(word)) row.append(element('span', 'Neu', 'tag'));
   row.addEventListener('click', () => openWordDialog(word));
 
   const item = element('li');
@@ -131,7 +131,7 @@ function element(tag, text = '', className = '') {
 function openWordDialog(word) {
   const { elements } = $('#word-form');
   editingId = word?.id ?? null;
-  $('#word-dialog-title').textContent = word ? 'Edit word' : 'New word';
+  $('#word-dialog-title').textContent = word ? 'Wort bearbeiten' : 'Neues Wort';
   $('#delete-word').hidden = !word;
   elements.word.value = word?.word ?? '';
   elements.meaning.value = word?.meaning ?? '';
@@ -170,13 +170,13 @@ $('#word-form').addEventListener('submit', async (event) => {
   } catch {
     // Reopen with the text intact. A toast would sit behind the dialog.
     $('#word-dialog').showModal();
-    alert("Couldn't save that word. Please try again.");
+    alert('Das Wort konnte nicht gespeichert werden. Bitte versuche es erneut.');
     return;
   }
   replaceWord(word);
   if (!existing) $('#search').value = '';
   refreshWords();
-  if ($('#words-screen').hidden) showToast(`Added “${word.word}”`);
+  if ($('#words-screen').hidden) showToast(`„${word.word}“ hinzugefügt`);
   // Ask the browser not to clear the words when it runs low on space.
   navigator.storage?.persist?.();
 });
@@ -187,12 +187,12 @@ $('#delete-word').addEventListener('click', async () => {
   try {
     await deleteWord(word.id);
   } catch {
-    showToast("Couldn't delete that word. Please try again.");
+    showToast('Das Wort konnte nicht gelöscht werden. Bitte versuche es erneut.');
     return;
   }
   words = words.filter(({ id }) => id !== word.id);
   refreshWords();
-  showToast(`Deleted “${word.word}”`, async () => {
+  showToast(`„${word.word}“ gelöscht`, async () => {
     await saveWord(word);
     replaceWord(word);
     refreshWords();
@@ -413,11 +413,11 @@ function renderModes() {
     rows.push(
       grammarModeButton({
         id: 'struggling',
-        title: 'Grammar · Struggling',
-        subtitle: 'Get one right twice in a row to clear it',
+        title: 'Grammatik · Schwierig',
+        subtitle: '2× hintereinander richtig zum Entfernen',
         count: strugglingCount,
         struggling: true,
-        lang: 'en',
+        lang: 'de',
       }),
     );
   }
@@ -493,7 +493,7 @@ function renderCard() {
     $('#card-puhekieli').hidden = true;
     $('#card-meaning').classList.remove('grammar-solution');
     $('#card-meaning').lang = 'de';
-    $('#reveal').textContent = 'Show meaning';
+    $('#reveal').textContent = 'Bedeutung zeigen';
 
     // A new element each time, so that every word fades in.
     $('#card-word').replaceChildren(element('span', item.word));
@@ -507,7 +507,7 @@ function renderCard() {
     $('#card-badge').hidden = false;
     $('#card-clue').textContent = item.clue;
     $('#card-clue').hidden = false;
-    $('#reveal').textContent = 'Show answer';
+    $('#reveal').textContent = 'Antwort zeigen';
 
     $('#card-word').replaceChildren(element('span', item.prompt));
     const longest = Math.max(...item.prompt.split(/\s+/).map((part) => part.length));
@@ -580,7 +580,7 @@ async function answer(isRight) {
       await saveWord(word);
     } catch {
       current.busy = false;
-      showToast("Couldn't save that answer. Please try again.");
+      showToast('Die Antwort konnte nicht gespeichert werden. Bitte versuche es erneut.');
       return;
     }
     replaceWord(word);
@@ -590,7 +590,7 @@ async function answer(isRight) {
       await saveGrammarProgress(updated);
     } catch {
       current.busy = false;
-      showToast("Couldn't save that answer. Please try again.");
+      showToast('Die Antwort konnte nicht gespeichert werden. Bitte versuche es erneut.');
       return;
     }
     grammarProgress.set(updated.id, updated);
@@ -607,17 +607,31 @@ async function answer(isRight) {
 function showResult() {
   const total = session.queue.length;
   const missed = session.missed.length;
-  const noun = session.type === 'grammar' ? 'card' : 'word';
-  const bucket = session.type === 'grammar' ? 'Grammar Struggling' : 'Struggling';
+  const isGrammar = session.type === 'grammar';
 
-  $('#result-title').textContent = missed === 0 ? 'Hienoa!' : `${total - missed} of ${total} right`;
-  $('#result-title').lang = missed === 0 ? 'fi' : 'en';
-  $('#result-text').textContent =
-    missed === 0
-      ? `You got ${total === 1 ? 'it' : `all ${total}`} right.`
-      : `${missed === 1 ? `The ${noun}` : `The ${noun}s`} you missed ${missed === 1 ? 'is' : 'are'} in ${bucket}.`;
+  $('#result-title').textContent = missed === 0 ? 'Hienoa!' : `${total - missed} von ${total} richtig`;
+  $('#result-title').lang = missed === 0 ? 'fi' : 'de';
+  if (missed === 0) {
+    $('#result-text').textContent =
+      total === 1 ? 'Du hast es richtig gewusst.' : `Du hast alle ${total} richtig gewusst.`;
+  } else if (isGrammar) {
+    $('#result-text').textContent =
+      missed === 1
+        ? 'Die verpasste Karte liegt unter Grammatik · Schwierig.'
+        : `Die ${missed} verpassten Karten liegen unter Grammatik · Schwierig.`;
+  } else {
+    $('#result-text').textContent =
+      missed === 1
+        ? 'Das verpasste Wort liegt unter Schwierig.'
+        : `Die ${missed} verpassten Wörter liegen unter Schwierig.`;
+  }
   $('#train-missed').hidden = missed === 0;
-  $('#train-missed').textContent = `Train the ${missed === 1 ? 'one' : missed} you missed`;
+  $('#train-missed').textContent =
+    missed === 1
+      ? isGrammar
+        ? 'Verpasste Karte noch einmal üben'
+        : 'Verpasstes Wort noch einmal üben'
+      : `Die ${missed} verpassten noch einmal üben`;
   ignoreDoubleTap();
   show('result');
   $('#result-title').focus();
@@ -665,8 +679,8 @@ $('#open-backup').addEventListener('click', () => {
 
 function renderBackup(message = '') {
   const last = localStorage.getItem(LAST_EXPORT_KEY);
-  const date = last && new Date(last).toLocaleDateString(undefined, { dateStyle: 'medium' });
-  $('#last-export').textContent = `Last export: ${date ?? 'never'}`;
+  const date = last && new Date(last).toLocaleDateString('de-DE', { dateStyle: 'medium' });
+  $('#last-export').textContent = `Letzter Export: ${date ?? 'nie'}`;
   $('#export').disabled = words.length === 0;
   $('#backup-message').textContent = message;
 }
@@ -681,7 +695,9 @@ $('#export').addEventListener('click', async () => {
     try {
       await navigator.share({ files: [file] });
     } catch (error) {
-      if (error.name !== 'AbortError') renderBackup("Couldn't export your words. Please try again.");
+      if (error.name !== 'AbortError') {
+        renderBackup('Export fehlgeschlagen. Bitte versuche es erneut.');
+      }
       return;
     }
   } else {
@@ -692,7 +708,7 @@ $('#export').addEventListener('click', async () => {
     setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
   }
   localStorage.setItem(LAST_EXPORT_KEY, new Date().toISOString());
-  renderBackup(`Exported ${countWords(words.length)}.`);
+  renderBackup(`${countWords(words.length)} exportiert.`);
 });
 
 $('#import').addEventListener('click', () => $('#import-file').click());
@@ -707,7 +723,9 @@ $('#import-file').addEventListener('change', async (event) => {
     words = await loadWords();
     refreshWords();
     renderBackup(
-      incoming.length ? `Imported ${countWords(incoming.length)}.` : 'You already have all of these words.',
+      incoming.length
+        ? `${countWords(incoming.length)} importiert.`
+        : 'Alle diese Wörter sind bereits vorhanden.',
     );
   } catch (error) {
     renderBackup(error.message);
@@ -716,7 +734,7 @@ $('#import-file').addEventListener('change', async (event) => {
   }
 });
 
-const countWords = (count) => `${count} ${count === 1 ? 'word' : 'words'}`;
+const countWords = (count) => `${count} ${count === 1 ? 'Wort' : 'Wörter'}`;
 
 // ---------- Toast ----------
 
@@ -732,7 +750,7 @@ function showToast(message, onUndo) {
     try {
       await onUndo();
     } catch {
-      showToast("Couldn't undo that.");
+      showToast('Rückgängig fehlgeschlagen.');
     }
   };
   toast.hidden = false;
@@ -756,5 +774,5 @@ try {
   show('words');
 } catch {
   show('words');
-  showToast("Couldn't open storage. Private browsing may be blocking it.");
+  showToast('Speicher konnte nicht geöffnet werden. Privates Surfen blockiert ihn möglicherweise.');
 }

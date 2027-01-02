@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Sanasto</title>
-    <meta name="description" content="Collect Finnish words and train them." />
+    <meta name="description" content="Sammle finnische Wörter und übe sie." />
     <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#11171a" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="Sanasto" />
@@ -20,18 +20,18 @@
     <!-- Words -->
     <main id="words-screen" class="screen" hidden>
       <header class="screen-header">
-        <h1>Words</h1>
+        <h1>Wörter</h1>
         <div class="header-actions">
-          <button id="add-word" class="add-button" type="button" aria-label="Add word">
+          <button id="add-word" class="add-button" type="button" aria-label="Wort hinzufügen">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           </button>
-          <button class="icon-button" type="button" popovertarget="menu" aria-label="More">
+          <button class="icon-button" type="button" popovertarget="menu" aria-label="Mehr">
             <svg class="icon dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h0M12 12h0M19 12h0" /></svg>
           </button>
         </div>
       </header>
       <div id="menu" class="menu" popover>
-        <button id="open-backup" type="button">Backup</button>
+        <button id="open-backup" type="button">Sicherung</button>
       </div>
 
       <div id="search-box" class="search">
@@ -40,8 +40,8 @@
           id="search"
           class="field"
           type="search"
-          placeholder="Search Finnish or German"
-          aria-label="Search Finnish or German"
+          placeholder="Finnisch oder Deutsch suchen"
+          aria-label="Finnisch oder Deutsch suchen"
           autocapitalize="none"
           autocomplete="off"
           autocorrect="off"
@@ -50,7 +50,7 @@
         />
       </div>
       <ul id="word-list" class="word-list"></ul>
-      <p id="no-matches" class="quiet" hidden>No words match your search.</p>
+      <p id="no-matches" class="quiet" hidden>Keine passenden Wörter gefunden.</p>
 
       <div id="words-empty" class="empty" hidden>
         <svg class="sunrise" viewBox="0 0 160 92" aria-hidden="true">
@@ -58,56 +58,56 @@
           <path class="horizon" d="M8 70h144" />
           <path class="ripple" d="M48 80h64M66 90h28" />
         </svg>
-        <h2>Your first word</h2>
-        <p>Tap + to save a Finnish word, then train it whenever you like.</p>
+        <h2>Dein erstes Wort</h2>
+        <p>Tippe auf +, um ein finnisches Wort zu speichern und jederzeit zu üben.</p>
       </div>
     </main>
 
     <!-- Choose what to train -->
     <main id="train-screen" class="screen" hidden>
-      <header class="screen-header"><h1>Train</h1></header>
-      <p class="section-kicker">Vocabulary</p>
+      <header class="screen-header"><h1>Üben</h1></header>
+      <p class="section-kicker">Vokabeln</p>
       <div class="modes">
         <button class="mode" type="button" data-mode="all">
-          <span><strong>All words</strong><small>Everything, shuffled</small></span>
+          <span><strong>Alle Wörter</strong><small>Alles, gemischt</small></span>
           <span class="count"></span>
         </button>
         <button class="mode" type="button" data-mode="new">
-          <span><strong>New</strong><small>Not trained yet</small></span>
+          <span><strong>Neu</strong><small>Noch nicht geübt</small></span>
           <span class="count"></span>
         </button>
         <button class="mode struggling" type="button" data-mode="struggling">
-          <span><strong>Struggling</strong><small>Get one right twice in a row to clear it</small></span>
+          <span><strong>Schwierig</strong><small>2× hintereinander richtig zum Entfernen</small></span>
           <span class="count"></span>
         </button>
       </div>
 
-      <p class="section-kicker train-grammar-kicker">Grammar</p>
+      <p class="section-kicker train-grammar-kicker">Grammatik</p>
       <div id="train-grammar-modes" class="modes"></div>
     </main>
 
     <!-- Grammar index -->
     <main id="grammar-screen" class="screen" hidden>
-      <header class="screen-header"><h1>Grammar</h1></header>
-      <p class="grammar-lead" lang="de">A1-Referenz &amp; Übungen auf Deutsch</p>
+      <header class="screen-header"><h1>Grammatik</h1></header>
+      <p class="grammar-lead">A1-Referenz &amp; Übungen</p>
 
       <div class="modes">
         <button class="mode grammar-topic" type="button" data-grammar-page="grammar-cases">
-          <span lang="de">
+          <span>
             <strong>Kasus &amp; Endungen</strong>
             <small>Sijamuodot · Lokalkasus, Genitiv, Partitiv, Plural</small>
           </span>
           <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
         </button>
         <button class="mode grammar-topic" type="button" data-grammar-page="grammar-verbs">
-          <span lang="de">
+          <span>
             <strong>Verben</strong>
             <small>Persoonataivutus, Negatiivinen lause, Imperfekt &amp; Puhekieli</small>
           </span>
           <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
         </button>
         <button class="mode grammar-topic" type="button" data-grammar-page="grammar-kpt">
-          <span lang="de">
+          <span>
             <strong>K-P-T-vaihtelu</strong>
             <small>Konsonantenwechsel für Nominit · Typ A &amp; Typ B</small>
           </span>
@@ -116,10 +116,10 @@
       </div>
 
       <div id="grammar-struggling-section" class="grammar-struggling" hidden>
-        <p class="section-kicker">Practice missed</p>
+        <p class="section-kicker">Wiederholen</p>
         <div class="modes">
           <button id="grammar-struggling-btn" class="mode struggling" type="button">
-            <span><strong>Struggling</strong><small>Get one right twice in a row to clear it</small></span>
+            <span><strong>Schwierig</strong><small>2× hintereinander richtig zum Entfernen</small></span>
             <span id="grammar-struggling-count" class="count"></span>
           </button>
         </div>
@@ -129,9 +129,9 @@
     <!-- Grammar: Kasus & Endungen -->
     <main id="grammar-cases-screen" class="screen grammar-detail" lang="de" hidden>
       <div class="detail-nav">
-        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+        <button class="back-button" type="button" data-grammar-page="grammar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          <span>Grammar</span>
+          <span>Grammatik</span>
         </button>
       </div>
 
@@ -195,7 +195,7 @@
             <strong>Lokalkasus üben</strong>
             <small id="deck-meta-local"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </section>
 
@@ -212,7 +212,7 @@
             <strong>Grammatische Kasus üben</strong>
             <small id="deck-meta-grammatical"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </section>
 
@@ -235,9 +235,9 @@
     <!-- Grammar: Verben -->
     <main id="grammar-verbs-screen" class="screen grammar-detail" lang="de" hidden>
       <div class="detail-nav">
-        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+        <button class="back-button" type="button" data-grammar-page="grammar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          <span>Grammar</span>
+          <span>Grammatik</span>
         </button>
       </div>
 
@@ -276,7 +276,7 @@
             <strong>Persoonataivutus üben</strong>
             <small id="deck-meta-present"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </section>
 
@@ -306,7 +306,7 @@
             <strong>Negatiivinen lause üben</strong>
             <small id="deck-meta-negation"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </section>
 
@@ -346,7 +346,7 @@
             <strong>Imperfekt üben</strong>
             <small id="deck-meta-past"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </section>
     </main>
@@ -354,9 +354,9 @@
     <!-- Grammar: K-P-T-vaihtelu -->
     <main id="grammar-kpt-screen" class="screen grammar-detail" lang="de" hidden>
       <div class="detail-nav">
-        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+        <button class="back-button" type="button" data-grammar-page="grammar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-          <span>Grammar</span>
+          <span>Grammatik</span>
         </button>
       </div>
 
@@ -396,7 +396,7 @@
             <strong>Typ A üben</strong>
             <small id="deck-meta-kptA"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </div>
 
@@ -421,7 +421,7 @@
             <strong>Typ B üben</strong>
             <small id="deck-meta-kptB"></small>
           </span>
-          <span class="practice-cta">Start →</span>
+          <span class="practice-cta">Starten →</span>
         </button>
       </div>
 
@@ -454,28 +454,28 @@
     <!-- Training session (shared by Vocabulary and Grammar) -->
     <main id="session-screen" class="session" hidden>
       <header class="session-header">
-        <button id="stop-session" class="icon-button" type="button" aria-label="Stop training">
+        <button id="stop-session" class="icon-button" type="button" aria-label="Übung beenden">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
-        <progress id="session-progress" aria-label="Progress"></progress>
+        <progress id="session-progress" aria-label="Fortschritt"></progress>
         <span id="session-count"></span>
       </header>
       <section class="card">
         <div class="card-front">
-          <p id="card-badge" class="card-badge" lang="de" hidden></p>
+          <p id="card-badge" class="card-badge" hidden></p>
           <h1 id="card-word" lang="fi" tabindex="-1"></h1>
-          <p id="card-clue" class="card-clue" lang="de" hidden></p>
+          <p id="card-clue" class="card-clue" hidden></p>
         </div>
-        <div id="card-answer" lang="de" tabindex="-1" hidden>
+        <div id="card-answer" tabindex="-1" hidden>
           <p id="card-meaning"></p>
           <p id="card-notes"></p>
           <p id="card-puhekieli" class="puhekieli-hint centered" lang="fi" hidden></p>
         </div>
       </section>
       <div class="session-actions">
-        <button id="reveal" class="action" type="button">Show meaning</button>
-        <button id="answer-wrong" class="action wrong" type="button" hidden>Wrong</button>
-        <button id="answer-right" class="action right" type="button" hidden>Right</button>
+        <button id="reveal" class="action" type="button">Bedeutung zeigen</button>
+        <button id="answer-wrong" class="action wrong" type="button" hidden>Falsch</button>
+        <button id="answer-right" class="action right" type="button" hidden>Richtig</button>
       </div>
     </main>
 
@@ -492,33 +492,33 @@
       </section>
       <div class="session-actions stacked">
         <button id="train-missed" class="action" type="button"></button>
-        <button id="finish" class="action plain" type="button">Done</button>
+        <button id="finish" class="action plain" type="button">Fertig</button>
       </div>
     </main>
 
-    <nav id="tabs" class="tabs" aria-label="Main">
-      <button type="button" data-tab="words"><span>Words</span></button>
-      <button type="button" data-tab="train"><span>Train</span></button>
-      <button type="button" data-tab="grammar"><span>Grammar</span></button>
+    <nav id="tabs" class="tabs" aria-label="Navigation">
+      <button type="button" data-tab="words"><span>Wörter</span></button>
+      <button type="button" data-tab="train"><span>Üben</span></button>
+      <button type="button" data-tab="grammar"><span>Grammatik</span></button>
     </nav>
 
     <!-- Add or edit a word. The buttons sit at the top so the phone keyboard never covers them. -->
     <dialog id="word-dialog" aria-labelledby="word-dialog-title">
       <form id="word-form">
         <header class="dialog-header">
-          <button class="text-button" type="button" data-close>Cancel</button>
+          <button class="text-button" type="button" data-close>Abbrechen</button>
           <h2 id="word-dialog-title" tabindex="-1" autofocus></h2>
-          <button class="text-button strong" type="submit">Save</button>
+          <button class="text-button strong" type="submit">Speichern</button>
         </header>
         <label>
-          Finnish word
+          Finnisches Wort
           <input
             class="field"
             name="word"
             lang="fi"
             required
             pattern=".*\S.*"
-            title="Enter a word"
+            title="Bitte ein Wort eingeben"
             autocapitalize="none"
             autocomplete="off"
             autocorrect="off"
@@ -527,44 +527,43 @@
           />
         </label>
         <label>
-          Meaning
+          Bedeutung
           <input
             class="field"
             name="meaning"
-            lang="de"
             required
             pattern=".*\S.*"
-            title="Enter the meaning"
+            title="Bitte die Bedeutung eingeben"
             autocapitalize="none"
             autocomplete="off"
             enterkeyhint="done"
           />
         </label>
         <label>
-          <span>Notes <small>optional</small></span>
-          <textarea class="field" name="notes" lang="de" rows="3"></textarea>
+          <span>Notizen <small>optional</small></span>
+          <textarea class="field" name="notes" rows="3"></textarea>
         </label>
-        <button id="delete-word" class="text-button danger" type="button">Delete word</button>
+        <button id="delete-word" class="text-button danger" type="button">Wort löschen</button>
       </form>
     </dialog>
 
     <dialog id="backup-dialog" aria-labelledby="backup-title">
       <header class="dialog-header">
         <span></span>
-        <h2 id="backup-title" tabindex="-1" autofocus>Backup</h2>
-        <button class="text-button strong" type="button" data-close>Done</button>
+        <h2 id="backup-title" tabindex="-1" autofocus>Sicherung</h2>
+        <button class="text-button strong" type="button" data-close>Fertig</button>
       </header>
-      <p>Your words are stored only on this device. Export a file now and then to keep them safe.</p>
+      <p>Deine Wörter werden nur auf diesem Gerät gespeichert. Exportiere ab und zu eine Datei, um sie zu sichern.</p>
       <p id="last-export" class="quiet"></p>
-      <button id="export" class="button primary" type="button">Export words</button>
-      <button id="import" class="button" type="button">Import a backup</button>
+      <button id="export" class="button primary" type="button">Wörter exportieren</button>
+      <button id="import" class="button" type="button">Sicherung importieren</button>
       <input id="import-file" type="file" accept=".json,application/json" hidden />
       <p id="backup-message" role="status"></p>
     </dialog>
 
     <div id="toast" class="toast" role="status" hidden>
       <span></span>
-      <button class="text-button" type="button">Undo</button>
+      <button class="text-button" type="button">Rückgängig</button>
     </div>
   </body>
 </html>

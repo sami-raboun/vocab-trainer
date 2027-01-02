@@ -1,7 +1,7 @@
 {
   "name": "Sanasto",
   "short_name": "Sanasto",
-  "description": "Collect Finnish words and train them.",
+  "description": "Sammle finnische Wörter und übe sie.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
