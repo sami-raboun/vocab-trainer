@@ -2,6 +2,14 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { parseBackup, toBackup, wordsToImport } from '../js/backup.js';
+import {
+  ALL_GRAMMAR_CARDS,
+  applyGrammarAnswer,
+  deckById,
+  GRAMMAR_DECKS,
+  grammarCardsForDeck,
+  strugglingGrammarCards,
+} from '../js/grammar.js';
 import { applyAnswer, createWord, shuffle, wordsForMode } from '../js/training.js';
 
 const make = (word = 'järvi') => createWord({ word, meaning: 'lake' });
@@ -65,4 +73,60 @@ test('import adds missing words and never overwrites newer progress', () => {
   const other = make('susi');
   assert.deepEqual(wordsToImport([newer], [old, other]), [other]);
   assert.deepEqual(wordsToImport([old], [newer]), [newer]);
+});
+
+test('grammar decks have unique card IDs and valid answers', () => {
+  assert.equal(GRAMMAR_DECKS.length, 7);
+  const ids = new Set(ALL_GRAMMAR_CARDS.map((card) => card.id));
+  assert.equal(ids.size, ALL_GRAMMAR_CARDS.length);
+  for (const card of ALL_GRAMMAR_CARDS) {
+    assert.ok(card.prompt.trim().length > 0);
+    assert.ok(card.clue.trim().length > 0);
+    assert.ok(card.rule.trim().length > 0);
+    const hasParts = Array.isArray(card.parts) && card.parts.length === 2;
+    const hasNeg = Boolean(card.neg && card.verb);
+    assert.ok(hasParts || hasNeg, `Card ${card.id} must define parts or neg+verb`);
+  }
+});
+
+test('verb practice decks use fresh verbs and include puhekieli hints', () => {
+  const excluded = new Set(['asua', 'pysyä', 'puhua', 'kysyä']);
+  for (const id of ['present', 'negation', 'past']) {
+    const deck = deckById(id);
+    assert.ok(deck && deck.cards.length > 0);
+    for (const card of deck.cards) {
+      assert.equal(excluded.has(card.prompt), false, `Verb ${card.prompt} should not repeat examples`);
+    }
+  }
+  for (const id of ['present', 'negation']) {
+    for (const card of deckById(id).cards) {
+      assert.ok(card.puhekieli, `Card ${card.id} should carry a puhekieli hint`);
+    }
+  }
+});
+
+test('grammar progress uses the same two-right-in-a-row struggling rule', () => {
+  const progress = new Map();
+  const card = ALL_GRAMMAR_CARDS[0];
+
+  const missed = applyGrammarAnswer(progress, card.id, false);
+  progress.set(card.id, missed);
+  assert.equal(missed.struggling, true);
+  assert.deepEqual(
+    strugglingGrammarCards(progress).map((c) => c.id),
+    [card.id],
+  );
+  assert.deepEqual(
+    grammarCardsForDeck('struggling', progress).map((c) => c.id),
+    [card.id],
+  );
+
+  const firstRight = applyGrammarAnswer(progress, card.id, true);
+  progress.set(card.id, firstRight);
+  assert.equal(firstRight.struggling, true);
+
+  const cleared = applyGrammarAnswer(progress, card.id, true);
+  progress.set(card.id, cleared);
+  assert.equal(cleared.struggling, false);
+  assert.deepEqual(strugglingGrammarCards(progress), []);
 });
