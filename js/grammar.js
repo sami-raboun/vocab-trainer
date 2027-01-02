@@ -9,8 +9,8 @@ export const LOCAL_CASES = [
     ending: '-ssa / -ssä',
     meaning: 'in, innerhalb',
     examples: [
-      { stem: 'talo', ending: 'ssa', gloss: 'im Haus' },
-      { stem: 'Helsingi', ending: 'ssä', gloss: 'in Helsinki' },
+      { stem: 'juna', ending: 'ssa', gloss: 'im Zug' },
+      { stem: 'Berliini', ending: 'ssä', gloss: 'in Berlin' },
     ],
   },
   {
@@ -18,8 +18,8 @@ export const LOCAL_CASES = [
     ending: '-sta / -stä',
     meaning: 'aus … heraus',
     examples: [
-      { stem: 'talo', ending: 'sta', gloss: 'aus dem Haus' },
-      { stem: 'Suome', ending: 'sta', gloss: 'aus Finnland' },
+      { stem: 'juna', ending: 'sta', gloss: 'aus dem Zug' },
+      { stem: 'keittiö', ending: 'stä', gloss: 'aus der Küche' },
     ],
   },
   {
@@ -27,8 +27,8 @@ export const LOCAL_CASES = [
     ending: '-Vn / -hVn / -seen',
     meaning: 'in … hinein, nach',
     examples: [
-      { stem: 'talo', ending: 'on', gloss: 'ins Haus' },
-      { stem: 'Suome', ending: 'en', gloss: 'nach Finnland' },
+      { stem: 'juna', ending: 'an', gloss: 'in den Zug' },
+      { stem: 'Saksa', ending: 'an', gloss: 'nach Deutschland' },
     ],
   },
   {
@@ -36,8 +36,8 @@ export const LOCAL_CASES = [
     ending: '-lla / -llä',
     meaning: 'auf, an, bei, mit (Werkzeug)',
     examples: [
-      { stem: 'kadu', ending: 'lla', gloss: 'auf der Straße' },
-      { stem: 'leivä', ending: 'llä', gloss: 'auf dem Brot' },
+      { stem: 'sohva', ending: 'lla', gloss: 'auf dem Sofa' },
+      { stem: 'hylly', ending: 'llä', gloss: 'auf dem Regal' },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const LOCAL_CASES = [
     ending: '-lta / -ltä',
     meaning: 'von … herab / weg (Fläche oder Person)',
     examples: [
-      { stem: 'pöydä', ending: 'ltä', gloss: 'vom Tisch' },
-      { stem: 'Mati', ending: 'lta', gloss: 'von Matti' },
+      { stem: 'hylly', ending: 'ltä', gloss: 'vom Regal' },
+      { stem: 'Anna', ending: 'lta', gloss: 'von Anna' },
     ],
   },
   {
@@ -54,8 +54,8 @@ export const LOCAL_CASES = [
     ending: '-lle',
     meaning: 'auf … hinauf, zu (Fläche oder Person)',
     examples: [
-      { stem: 'pöydä', ending: 'lle', gloss: 'auf den Tisch' },
-      { stem: 'Mati', ending: 'lle', gloss: 'zu Matti' },
+      { stem: 'sohva', ending: 'lle', gloss: 'aufs Sofa' },
+      { stem: 'Anna', ending: 'lle', gloss: 'zu Anna' },
     ],
   },
 ];
@@ -67,20 +67,20 @@ export const GRAMMATICAL_CASES = [
     description:
       'Zeigt Besitz („wessen“) oder verbindet zwei Nomen. Löst K-P-T-vaihtelu aus (stark → schwach).',
     examples: [
-      { stem: 'konserti', ending: 'n', gloss: 'des Konzerts' },
-      { stem: 'Hollanni', ending: 'n', gloss: 'der Niederlande' },
-      { stem: 'koira', ending: 'n', gloss: 'des Hundes' },
+      { stem: 'elokuva', ending: 'n', gloss: 'des Films' },
+      { stem: 'Euroopa', ending: 'n', gloss: 'Europas' },
+      { stem: 'naapuri', ending: 'n', gloss: 'des Nachbarn' },
     ],
   },
   {
     name: 'Partitiv',
     ending: '-a/-ä, -ta/-tä, -tta/-ttä',
     description:
-      'Teilmenge, unzählbare Dinge (Essen/Getränke), nach Zahlen außer 1, in verneinten Sätzen und bei bestimmten Verben (z. B. rakastaa).',
+      'Teilmenge, unzählbare Dinge (Essen/Getränke), nach Zahlen außer 1, in verneinten Sätzen und bei bestimmten Verben (z. B. odottaa, „warten“).',
     examples: [
-      { stem: 'kahvi', ending: 'a', gloss: 'etwas Kaffee' },
-      { stem: 'kaksi koira', ending: 'a', gloss: 'zwei Hunde' },
-      { stem: 'minulla ei ole auto', ending: 'a', gloss: 'ich habe kein Auto' },
+      { stem: 'mehu', ending: 'a', gloss: 'etwas Saft' },
+      { stem: 'kaksi banaani', ending: 'a', gloss: 'zwei Bananen' },
+      { stem: 'minulla ei ole raha', ending: 'a', gloss: 'ich habe kein Geld' },
     ],
   },
   {
@@ -88,8 +88,8 @@ export const GRAMMATICAL_CASES = [
     ending: '-t',
     description: 'Mehrzahl als Subjekt („die …“). Löst K-P-T-vaihtelu aus.',
     examples: [
-      { stem: 'kirja', ending: 't', gloss: 'die Bücher' },
-      { stem: 'talo', ending: 't', gloss: 'die Häuser' },
+      { stem: 'kuva', ending: 't', gloss: 'die Bilder' },
+      { stem: 'ikkuna', ending: 't', gloss: 'die Fenster' },
     ],
   },
 ];
@@ -98,61 +98,61 @@ export const VERB_PERSON_ROWS = [
   {
     person: '(minä)',
     ending: '-n',
-    back: { stem: 'asu', ending: 'n' },
+    back: { stem: 'istu', ending: 'n' },
     front: { stem: 'pysy', ending: 'n' },
-    puhekieli: 'mä asun · mä pysyn',
+    puhekieli: 'mä istun · mä pysyn',
   },
   {
     person: '(sinä)',
     ending: '-t',
-    back: { stem: 'asu', ending: 't' },
+    back: { stem: 'istu', ending: 't' },
     front: { stem: 'pysy', ending: 't' },
-    puhekieli: 'sä asut · sä pysyt',
+    puhekieli: 'sä istut · sä pysyt',
   },
   {
     person: 'hän / se',
     ending: 'V×2',
-    back: { stem: 'asu', ending: 'u' },
+    back: { stem: 'istu', ending: 'u' },
     front: { stem: 'pysy', ending: 'y' },
-    puhekieli: 'se asuu · se pysyy',
+    puhekieli: 'se istuu · se pysyy',
   },
   {
     person: '(me)',
     ending: '-mme',
-    back: { stem: 'asu', ending: 'mme' },
+    back: { stem: 'istu', ending: 'mme' },
     front: { stem: 'pysy', ending: 'mme' },
-    puhekieli: 'me asutaan · me pysytään',
+    puhekieli: 'me istutaan · me pysytään',
   },
   {
     person: '(te)',
     ending: '-tte',
-    back: { stem: 'asu', ending: 'tte' },
+    back: { stem: 'istu', ending: 'tte' },
     front: { stem: 'pysy', ending: 'tte' },
-    puhekieli: 'te asutte · te pysytte',
+    puhekieli: 'te istutte · te pysytte',
   },
   {
     person: 'he / ne',
     ending: '-vat / -vät',
-    back: { stem: 'asu', ending: 'vat' },
+    back: { stem: 'istu', ending: 'vat' },
     front: { stem: 'pysy', ending: 'vät' },
-    puhekieli: 'ne asuu · ne pysyy',
+    puhekieli: 'ne istuu · ne pysyy',
   },
   {
     person: '(Te)',
     ending: '-tte',
-    back: { stem: 'asu', ending: 'tte' },
+    back: { stem: 'istu', ending: 'tte' },
     front: { stem: 'pysy', ending: 'tte' },
-    puhekieli: 'Te asutte (höflich)',
+    puhekieli: 'Te istutte (höflich)',
   },
 ];
 
 export const VERB_NEGATION_ROWS = [
-  { person: '(minä)', neg: 'en', verb: 'asu', gloss: 'ich wohne nicht', puhekieli: 'mä en asu' },
-  { person: '(sinä)', neg: 'et', verb: 'asu', gloss: 'du wohnst nicht', puhekieli: 'sä et asu' },
-  { person: 'hän', neg: 'ei', verb: 'asu', gloss: 'er/sie wohnt nicht', puhekieli: 'se ei asu' },
-  { person: '(me)', neg: 'emme', verb: 'asu', gloss: 'wir wohnen nicht', puhekieli: 'me ei asuta' },
-  { person: '(te)', neg: 'ette', verb: 'asu', gloss: 'ihr wohnt nicht', puhekieli: 'te ette asu' },
-  { person: 'he', neg: 'eivät', verb: 'asu', gloss: 'sie wohnen nicht', puhekieli: 'ne ei asu' },
+  { person: '(minä)', neg: 'en', verb: 'istu', gloss: 'ich sitze nicht', puhekieli: 'mä en istu' },
+  { person: '(sinä)', neg: 'et', verb: 'istu', gloss: 'du sitzt nicht', puhekieli: 'sä et istu' },
+  { person: 'hän', neg: 'ei', verb: 'istu', gloss: 'er/sie sitzt nicht', puhekieli: 'se ei istu' },
+  { person: '(me)', neg: 'emme', verb: 'istu', gloss: 'wir sitzen nicht', puhekieli: 'me ei istuta' },
+  { person: '(te)', neg: 'ette', verb: 'istu', gloss: 'ihr sitzt nicht', puhekieli: 'te ette istu' },
+  { person: 'he', neg: 'eivät', verb: 'istu', gloss: 'sie sitzen nicht', puhekieli: 'ne ei istu' },
 ];
 
 export const KPT_QUANTITATIVE = [
@@ -176,22 +176,22 @@ export const KPT_QUANTITATIVE = [
 export const KPT_QUALITATIVE = [
   {
     pair: 'k ↔ –',
-    a: { base: 'joki', suffix: '-ssa', form: 'joessa', gloss: 'im Fluss' },
+    a: { base: 'tauko', suffix: '-lla', form: 'tauolla', gloss: 'in der Pause' },
     b: { base: 'koe', suffix: '-ssa', form: 'kokeessa', gloss: 'in der Prüfung' },
   },
   {
     pair: 'p ↔ v',
-    a: { base: 'leipä', suffix: '-llä', form: 'leivällä', gloss: 'auf dem Brot' },
+    a: { base: 'apu', suffix: '-n', form: 'avun', gloss: 'der Hilfe' },
     b: { base: 'tarve', suffix: '-n', form: 'tarpeen', gloss: 'des Bedarfs' },
   },
   {
     pair: 't ↔ d',
-    a: { base: 'katu', suffix: '-lla', form: 'kadulla', gloss: 'auf der Straße' },
+    a: { base: 'koti', suffix: '-ssa', form: 'kodissa', gloss: 'im Zuhause' },
     b: { base: 'sade', suffix: '-ssa', form: 'sateessa', gloss: 'im Regen' },
   },
   {
     pair: 'nk ↔ ng',
-    a: { base: 'Helsinki', suffix: '-ssä', form: 'Helsingissä', gloss: 'in Helsinki' },
+    a: { base: 'sänky', suffix: '-ssä', form: 'sängyssä', gloss: 'im Bett' },
     b: { base: 'kangas', suffix: '-n', form: 'kankaan', gloss: 'des Stoffes' },
   },
   {
@@ -201,7 +201,7 @@ export const KPT_QUALITATIVE = [
   },
   {
     pair: 'nt ↔ nn',
-    a: { base: 'Hollanti', suffix: '-n', form: 'Hollannin', gloss: 'der Niederlande' },
+    a: { base: 'hinta', suffix: '-n', form: 'hinnan', gloss: 'des Preises' },
     b: { base: 'ranne', suffix: '-n', form: 'ranteen', gloss: 'des Handgelenks' },
   },
   {
@@ -386,16 +386,16 @@ export const GRAMMAR_DECKS = [
   {
     id: 'present',
     title: 'Persoonataivutus',
-    subtitle: 'Präsens · istua, sanoa, etsiä, tanssia …',
+    subtitle: 'Präsens · nauraa, sanoa, etsiä, tanssia …',
     cards: [
       {
         id: 'pres-1',
         badge: 'Präsens · (minä)',
-        prompt: 'istua',
-        clue: '„ich sitze“',
-        parts: ['istu', 'n'],
+        prompt: 'nauraa',
+        clue: '„ich lache“',
+        parts: ['naura', 'n'],
         rule: 'minä → Verbstamm + -n',
-        puhekieli: 'mä istun',
+        puhekieli: 'mä nauran',
       },
       {
         id: 'pres-2',
@@ -488,12 +488,12 @@ export const GRAMMAR_DECKS = [
       {
         id: 'neg-1',
         badge: 'Negativ · (minä)',
-        prompt: 'istua',
-        clue: '„ich sitze nicht“',
+        prompt: 'nauraa',
+        clue: '„ich lache nicht“',
         neg: 'en',
-        verb: 'istu',
-        rule: 'minä-Form „istun“ ohne -n → en istu',
-        puhekieli: 'mä en istu',
+        verb: 'naura',
+        rule: 'minä-Form „nauran“ ohne -n → en naura',
+        puhekieli: 'mä en naura',
       },
       {
         id: 'neg-2',
@@ -590,16 +590,16 @@ export const GRAMMAR_DECKS = [
   {
     id: 'past',
     title: 'Imperfekt (-i-)',
-    subtitle: 'istua, sanoa, katsoa, toivoa, kutsua …',
+    subtitle: 'valvoa, sanoa, katsoa, toivoa, kutsua …',
     cards: [
       {
         id: 'past-1',
         badge: 'Imperfekt · (minä)',
-        prompt: 'istua',
-        clue: '„ich saß“',
-        parts: ['istu', 'in'],
+        prompt: 'valvoa',
+        clue: '„ich blieb wach“',
+        parts: ['valvo', 'in'],
         rule: 'Vergangenheitsmarker -i- direkt vor -n',
-        puhekieli: 'mä istuin',
+        puhekieli: 'mä valvoin',
       },
       {
         id: 'past-2',

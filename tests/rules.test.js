@@ -7,8 +7,14 @@ import {
   applyGrammarAnswer,
   deckById,
   GRAMMAR_DECKS,
+  GRAMMATICAL_CASES,
   grammarCardsForDeck,
+  KPT_QUALITATIVE,
+  KPT_QUANTITATIVE,
+  LOCAL_CASES,
   strugglingGrammarCards,
+  VERB_NEGATION_ROWS,
+  VERB_PERSON_ROWS,
 } from '../js/grammar.js';
 import { applyAnswer, createWord, shuffle, wordsForMode } from '../js/training.js';
 
@@ -89,8 +95,46 @@ test('grammar decks have unique card IDs and valid answers', () => {
   }
 });
 
+test('grammar explanation examples use fresh words distinct from textbook snippets', () => {
+  const bookWords = [
+    'talossa',
+    'talosta',
+    'taloon',
+    'talot',
+    'Helsingissä',
+    'Suomesta',
+    'Suomeen',
+    'kadulla',
+    'leivällä',
+    'pöydältä',
+    'pöydälle',
+    'Matilta',
+    'Matille',
+    'konsertin',
+    'Hollannin',
+    'koiran',
+    'kahvia',
+    'autoa',
+    'kirjat',
+    'puhun',
+    'kysyn',
+    'asun',
+  ];
+  const serialized = JSON.stringify([
+    LOCAL_CASES,
+    GRAMMATICAL_CASES,
+    VERB_PERSON_ROWS,
+    VERB_NEGATION_ROWS,
+    KPT_QUANTITATIVE,
+    KPT_QUALITATIVE,
+  ]);
+  for (const word of bookWords) {
+    assert.equal(serialized.includes(word), false, `Explanation should not repeat "${word}"`);
+  }
+});
+
 test('verb practice decks use fresh verbs and include puhekieli hints', () => {
-  const excluded = new Set(['asua', 'pysyä', 'puhua', 'kysyä']);
+  const excluded = new Set(['istua', 'pysyä', 'asua', 'puhua', 'kysyä']);
   for (const id of ['present', 'negation', 'past']) {
     const deck = deckById(id);
     assert.ok(deck && deck.cards.length > 0);
