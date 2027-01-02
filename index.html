@@ -21,9 +21,14 @@
     <main id="words-screen" class="screen" hidden>
       <header class="screen-header">
         <h1>Words</h1>
-        <button class="icon-button" type="button" popovertarget="menu" aria-label="More">
-          <svg class="icon dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h0M12 12h0M19 12h0" /></svg>
-        </button>
+        <div class="header-actions">
+          <button id="add-word" class="add-button" type="button" aria-label="Add word">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+          <button class="icon-button" type="button" popovertarget="menu" aria-label="More">
+            <svg class="icon dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h0M12 12h0M19 12h0" /></svg>
+          </button>
+        </div>
       </header>
       <div id="menu" class="menu" popover>
         <button id="open-backup" type="button">Backup</button>
@@ -61,6 +66,7 @@
     <!-- Choose what to train -->
     <main id="train-screen" class="screen" hidden>
       <header class="screen-header"><h1>Train</h1></header>
+      <p class="section-kicker">Vocabulary</p>
       <div class="modes">
         <button class="mode" type="button" data-mode="all">
           <span><strong>All words</strong><small>Everything, shuffled</small></span>
@@ -75,9 +81,377 @@
           <span class="count"></span>
         </button>
       </div>
+
+      <p class="section-kicker train-grammar-kicker">Grammar</p>
+      <div id="train-grammar-modes" class="modes"></div>
     </main>
 
-    <!-- Training session -->
+    <!-- Grammar index -->
+    <main id="grammar-screen" class="screen" hidden>
+      <header class="screen-header"><h1>Grammar</h1></header>
+      <p class="grammar-lead" lang="de">A1-Referenz &amp; Übungen auf Deutsch</p>
+
+      <div class="modes">
+        <button class="mode grammar-topic" type="button" data-grammar-page="grammar-cases">
+          <span lang="de">
+            <strong>Kasus &amp; Endungen</strong>
+            <small>Sijamuodot · Lokalkasus, Genitiv, Partitiv, Plural</small>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <button class="mode grammar-topic" type="button" data-grammar-page="grammar-verbs">
+          <span lang="de">
+            <strong>Verben</strong>
+            <small>Persoonataivutus, Negatiivinen lause, Imperfekt &amp; Puhekieli</small>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <button class="mode grammar-topic" type="button" data-grammar-page="grammar-kpt">
+          <span lang="de">
+            <strong>K-P-T-vaihtelu</strong>
+            <small>Konsonantenwechsel für Nominit · Typ A &amp; Typ B</small>
+          </span>
+          <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+
+      <div id="grammar-struggling-section" class="grammar-struggling" hidden>
+        <p class="section-kicker">Practice missed</p>
+        <div class="modes">
+          <button id="grammar-struggling-btn" class="mode struggling" type="button">
+            <span><strong>Struggling</strong><small>Get one right twice in a row to clear it</small></span>
+            <span id="grammar-struggling-count" class="count"></span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Grammar: Kasus & Endungen -->
+    <main id="grammar-cases-screen" class="screen grammar-detail" lang="de" hidden>
+      <div class="detail-nav">
+        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <span>Grammar</span>
+        </button>
+      </div>
+
+      <header class="detail-header">
+        <h1>Kasus &amp; Endungen</h1>
+        <p class="grammar-lead">
+          Im Finnischen ersetzen Endungen (<em lang="fi">päätteet</em>) direkt am Wortende deutsche Präpositionen wie <em>in, auf, aus, nach, von</em>.
+        </p>
+      </header>
+
+      <nav class="jump-links" aria-label="Abschnitte">
+        <a href="#sec-local">Lokalkasus</a>
+        <a href="#sec-gram">Grammatische Kasus</a>
+        <a href="#sec-bridge">K-P-T</a>
+      </nav>
+
+      <section id="sec-local" class="grammar-section">
+        <p class="section-kicker">1 · Ort &amp; Bewegung</p>
+        <h2>Lokalkasus</h2>
+        <p class="section-intro">
+          Diese sechs Endungen bilden das Rückgrat im Alltag. Es gibt zwei Gruppen: <strong>innen</strong> (drinnen) und <strong>außen</strong> (auf einer Fläche, an oder bei).
+        </p>
+
+        <figure class="case-diagram" aria-label="Schema der sechs Lokalkasus: Innen und Außen">
+          <svg viewBox="0 0 320 134" role="img" aria-hidden="true">
+            <text x="76" y="14" text-anchor="middle" class="diagram-kicker">INNEN</text>
+            <rect x="46" y="34" width="60" height="44" rx="1" class="diagram-box" />
+            <path d="M12 56 H42 M37 51 L42 56 L37 61" class="diagram-arrow accent" />
+            <text x="24" y="47" text-anchor="middle" class="diagram-ending accent">-Vn</text>
+            <circle cx="76" cy="56" r="3" class="diagram-dot" />
+            <text x="76" y="72" text-anchor="middle" class="diagram-ending">-ssa</text>
+            <path d="M108 56 H138 M133 51 L138 56 L133 61" class="diagram-arrow" />
+            <text x="124" y="47" text-anchor="middle" class="diagram-ending">-sta</text>
+            <text x="76" y="103" text-anchor="middle" class="diagram-sub">hinein · in · heraus</text>
+            <text x="76" y="120" text-anchor="middle" class="diagram-ex">junaan · junassa · junasta</text>
+
+            <line x1="160" y1="8" x2="160" y2="126" class="diagram-divider" />
+
+            <text x="244" y="14" text-anchor="middle" class="diagram-kicker">AUSSEN / FLÄCHE</text>
+            <line x1="204" y1="76" x2="284" y2="76" class="diagram-surface" />
+            <rect x="204" y="76" width="80" height="8" class="diagram-surface-fill" />
+            <path d="M188 44 Q206 44 214 68 M209 64 L214 69 L218 63" class="diagram-arrow accent" />
+            <text x="192" y="38" text-anchor="middle" class="diagram-ending accent">-lle</text>
+            <circle cx="244" cy="70" r="3" class="diagram-dot" />
+            <text x="244" y="59" text-anchor="middle" class="diagram-ending">-lla</text>
+            <path d="M274 68 Q282 44 300 44 M295 39 L300 44 L295 49" class="diagram-arrow" />
+            <text x="296" y="38" text-anchor="middle" class="diagram-ending">-lta</text>
+            <text x="244" y="103" text-anchor="middle" class="diagram-sub">auf · auf/bei · von</text>
+            <text x="244" y="120" text-anchor="middle" class="diagram-ex">sohvalle · sohvalla · sohvalta</text>
+          </svg>
+        </figure>
+
+        <div id="local-cases-list" class="grammar-rows"></div>
+
+        <p class="grammar-note">
+          <strong>Vokalharmonie:</strong> Wörter mit <strong>a, o, u</strong> nehmen Endungen mit <strong>a/o/u</strong>; Wörter mit <strong>ä, ö, y</strong> oder nur <strong>e, i</strong> nehmen Endungen mit <strong>ä/ö/y</strong>.
+        </p>
+
+        <button class="practice-row" type="button" data-grammar-deck="local">
+          <span>
+            <strong>Lokalkasus üben</strong>
+            <small id="deck-meta-local"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </section>
+
+      <section id="sec-gram" class="grammar-section">
+        <p class="section-kicker">2 · Grundkasus</p>
+        <h2>Grammatische Kasus</h2>
+        <p class="section-intro">
+          Über den Ort hinaus brauchst du diese drei Endungen ständig für einfache Sätze.
+        </p>
+        <div id="grammatical-cases-list" class="grammar-rows"></div>
+
+        <button class="practice-row" type="button" data-grammar-deck="grammatical">
+          <span>
+            <strong>Grammatische Kasus üben</strong>
+            <small id="deck-meta-grammatical"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </section>
+
+      <section id="sec-bridge" class="grammar-section">
+        <p class="section-kicker">Verbindung</p>
+        <h2>Zusammenspiel mit K-P-T-vaihtelu</h2>
+        <p class="section-intro">
+          Bei geschlossenen Endungen (z. B. <strong lang="fi">-ssa, -lla, -n, -t</strong>) wechseln Wörter mit <strong lang="fi">k, p, t</strong> meist von der <strong>starken</strong> in die <strong>schwache</strong> Stufe (<em lang="fi">sänky → sängyssä</em>, <em lang="fi">koti → kodissa</em>, <em lang="fi">hinta → hinnan</em>).
+        </p>
+        <button class="practice-row" type="button" data-grammar-page="grammar-kpt">
+          <span>
+            <strong>K-P-T-vaihtelu für Nominit öffnen</strong>
+            <small>Alle Wechselpaare, Typ A &amp; Typ B, Ausnahmen</small>
+          </span>
+          <span class="practice-cta">Öffnen →</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Grammar: Verben -->
+    <main id="grammar-verbs-screen" class="screen grammar-detail" lang="de" hidden>
+      <div class="detail-nav">
+        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <span>Grammar</span>
+        </button>
+      </div>
+
+      <header class="detail-header">
+        <h1>Verben</h1>
+        <p class="grammar-lead">
+          Personalformen, Verneinung und einfache Vergangenheit — jeweils mit <strong lang="fi">Puhekieli</strong> (gesprochenem Finnisch) als Hinweis.
+        </p>
+      </header>
+
+      <nav class="jump-links" aria-label="Abschnitte">
+        <a href="#sec-pers">Persoonataivutus</a>
+        <a href="#sec-neg">Negatiivinen lause</a>
+        <a href="#sec-imp">Imperfekt</a>
+      </nav>
+
+      <section id="sec-pers" class="grammar-section">
+        <p class="section-kicker">1 · Präsens</p>
+        <h2 lang="fi">Verbin persoonataivutus</h2>
+        <p class="section-intro">
+          Verbstamm + Personalendung. Pronomen in Klammern können in der Standardsprache weggelassen werden. Beispiele für <strong>a/o/u</strong> und <strong>ä/ö/y</strong>: <em lang="fi">istua</em> (sitzen) und <em lang="fi">pysyä</em> (bleiben).
+        </p>
+
+        <div class="table-head">
+          <span>Person · Endung</span>
+          <span lang="fi">istua / pysyä</span>
+        </div>
+        <div id="verb-person-list" class="grammar-rows no-top"></div>
+
+        <p class="grammar-note">
+          <strong>Puhekieli-Tipp:</strong> Bei <em lang="fi">me</em> nutzt das gesprochene Finnisch das Passiv (<em lang="fi">me istutaan</em>), bei <em lang="fi">ne</em> (sie) die 3. Person Singular (<em lang="fi">ne istuu</em>).
+        </p>
+
+        <button class="practice-row" type="button" data-grammar-deck="present">
+          <span>
+            <strong>Persoonataivutus üben</strong>
+            <small id="deck-meta-present"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </section>
+
+      <section id="sec-neg" class="grammar-section">
+        <p class="section-kicker">2 · Verneinung</p>
+        <h2 lang="fi">Negatiivinen lause</h2>
+        <p class="section-intro">
+          Im Finnischen wird das Verneinungswort (<em lang="fi">ei</em>) nach Person konjugiert. Das Hauptverb bleibt immer unverändert im Stamm: <strong lang="fi">minä</strong><strong>-Form ohne -n</strong>.
+        </p>
+
+        <div class="formula-band">
+          <span class="formula-label">Bildung</span>
+          <p class="formula-eq" lang="fi">
+            <span class="ending">en / et / ei …</span>
+            <span class="formula-op">+</span>
+            <span>istu<span class="struck">n</span> → <strong>istu</strong></span>
+            <span class="formula-op">=</span>
+            <span><span class="ending">en</span> istu</span>
+          </p>
+          <small>ebenso: <em lang="fi">pysy<span class="struck">n</span> → en pysy</em> (ich bleibe nicht)</small>
+        </div>
+
+        <div id="verb-negation-list" class="grammar-rows"></div>
+
+        <button class="practice-row" type="button" data-grammar-deck="negation">
+          <span>
+            <strong>Negatiivinen lause üben</strong>
+            <small id="deck-meta-negation"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </section>
+
+      <section id="sec-imp" class="grammar-section">
+        <p class="section-kicker">3 · Vergangenheit</p>
+        <h2>Imperfekt-Marker <span class="ending">-i-</span></h2>
+        <p class="section-intro">
+          Das <strong class="ending">-i-</strong> wird direkt vor die Personalendung (<span lang="fi">-n, -t, -mme, -tte, -vat/-vät</span>) gesetzt. Bei <em lang="fi">hän</em> wird kein Vokal verdoppelt.
+        </p>
+        <div class="grammar-rows">
+          <div class="grammar-row">
+            <div class="row-top">
+              <strong lang="fi">istua</strong>
+              <span class="quiet">sitzen</span>
+            </div>
+            <p class="row-examples">
+              <span class="fi-example" lang="fi">istu<span class="ending">in</span></span> <small>(ich saß)</small> ·
+              <span class="fi-example" lang="fi">istu<span class="ending">it</span></span> <small>(du saßt)</small> ·
+              <span class="fi-example" lang="fi">hän istu<span class="ending">i</span></span> <small>(er/sie saß)</small>
+            </p>
+          </div>
+          <div class="grammar-row">
+            <div class="row-top">
+              <strong lang="fi">pysyä</strong>
+              <span class="quiet">bleiben</span>
+            </div>
+            <p class="row-examples">
+              <span class="fi-example" lang="fi">pysy<span class="ending">in</span></span> <small>(ich blieb)</small> ·
+              <span class="fi-example" lang="fi">pysy<span class="ending">imme</span></span> <small>(wir blieben)</small> ·
+              <span class="fi-example" lang="fi">he pysy<span class="ending">ivät</span></span> <small>(sie blieben)</small>
+            </p>
+          </div>
+        </div>
+
+        <button class="practice-row" type="button" data-grammar-deck="past">
+          <span>
+            <strong>Imperfekt üben</strong>
+            <small id="deck-meta-past"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Grammar: K-P-T-vaihtelu -->
+    <main id="grammar-kpt-screen" class="screen grammar-detail" lang="de" hidden>
+      <div class="detail-nav">
+        <button class="back-button" type="button" data-grammar-page="grammar" lang="en">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          <span>Grammar</span>
+        </button>
+      </div>
+
+      <header class="detail-header">
+        <h1 lang="fi">K-P-T-vaihtelu</h1>
+        <p class="grammar-lead">
+          Konsonantenwechsel für <strong lang="fi">Nominit</strong> (Nomen, Adjektive, Zahlen): Am Übergang zur letzten Silbe wechseln <strong>k, p, t</strong> zwischen starker und schwacher Stufe.
+        </p>
+      </header>
+
+      <div class="segmented" role="tablist" aria-label="K-P-T Typ">
+        <button id="kpt-tab-a" type="button" role="tab" aria-selected="true" data-kpt-type="A">
+          Typ A · Stark → Schwach
+        </button>
+        <button id="kpt-tab-b" type="button" role="tab" aria-selected="false" data-kpt-type="B">
+          Typ B · Schwach → Stark
+        </button>
+      </div>
+
+      <div id="kpt-type-a" class="kpt-panel">
+        <p class="section-intro">
+          Wörter auf einen Vokal (außer <em lang="fi">-e</em>), z. B. <em lang="fi">koti, kukka, kauppa, sänky</em>. Die Grundform ist <strong>stark</strong>; geschlossene Endungen machen den Stamm <strong>schwach</strong>.
+        </p>
+        <div class="grammar-rows">
+          <div class="grammar-row">
+            <p class="trigger-label accent">Wird schwach (K-P-T aktiv)</p>
+            <p class="fi-example" lang="fi">-ssa/-ssä · -sta/-stä · -lla/-llä · -lta/-ltä · -lle · -n · -t</p>
+          </div>
+          <div class="grammar-row">
+            <p class="trigger-label">Bleibt stark (kein Wechsel)</p>
+            <p class="fi-example" lang="fi">Partitiv (-a/-ä, -ta/-tä) · Illativ (-Vn/-hVn/-seen)</p>
+            <small>z. B. <em lang="fi">kukka → kukkaa, kukkaan</em> · <em lang="fi">koti → kotia, kotiin</em></small>
+          </div>
+        </div>
+        <button class="practice-row" type="button" data-grammar-deck="kptA">
+          <span>
+            <strong>Typ A üben</strong>
+            <small id="deck-meta-kptA"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </div>
+
+      <div id="kpt-type-b" class="kpt-panel" hidden>
+        <p class="section-intro">
+          Wörter auf <strong lang="fi">-e</strong> (<em lang="fi">vaate, parveke, sade</em>), <strong lang="fi">-as/-äs</strong> (<em lang="fi">rikas, hammas</em>), <strong lang="fi">-ton/-tön</strong> (<em lang="fi">maksuton</em>) oder <strong lang="fi">-in</strong> (<em lang="fi">keitin</em>). Die Grundform ist <strong>schwach</strong>; gebeugte Formen werden <strong>stark</strong>.
+        </p>
+        <div class="grammar-rows">
+          <div class="grammar-row">
+            <p class="trigger-label">Bleibt schwach</p>
+            <p class="fi-example" lang="fi">Grundform (Nominativ) · Partitiv (-tta/-ttä, -ta/-tä)</p>
+            <small>z. B. <em lang="fi">vaate → vaatetta</em> · <em lang="fi">rikas → rikasta</em></small>
+          </div>
+          <div class="grammar-row">
+            <p class="trigger-label accent">Wird stark (K-P-T umgekehrt)</p>
+            <p class="fi-example" lang="fi">Genitiv (-n) · Plural (-t) · alle Lokalkasus (auch Illativ -seen!)</p>
+            <small>z. B. <em lang="fi">vaate → vaatteessa, vaatteeseen</em> · <em lang="fi">rikas → rikkaan</em></small>
+          </div>
+        </div>
+        <button class="practice-row" type="button" data-grammar-deck="kptB">
+          <span>
+            <strong>Typ B üben</strong>
+            <small id="deck-meta-kptB"></small>
+          </span>
+          <span class="practice-cta">Start →</span>
+        </button>
+      </div>
+
+      <section class="grammar-section">
+        <p class="section-kicker">Wechseltabelle</p>
+        <h2>Stark ↔ Schwach</h2>
+        <p class="section-intro">Tippe auf eine Zeile, um die gebeugte Form aufzudecken.</p>
+
+        <p class="table-subhead">Quantitativ (doppelt ↔ einfach)</p>
+        <div id="kpt-quant-list" class="grammar-rows"></div>
+
+        <p class="table-subhead">Qualitativ (Lautwechsel)</p>
+        <div id="kpt-qual-list" class="grammar-rows"></div>
+
+        <p class="grammar-note">
+          <strong>Seltenere Fälle:</strong> <span lang="fi">uku/yky ↔ uvu/yvy</span> (<em lang="fi">luku → luvun</em>, <em lang="fi">puku → puvun</em>) sowie <span lang="fi">lki/rki ↔ lje/rje</span> (<em lang="fi">jälki → jäljen</em>, <em lang="fi">järki → järjen</em>).
+        </p>
+      </section>
+
+      <section class="grammar-section">
+        <p class="section-kicker">Ausnahmen</p>
+        <h2>Kein Wechsel bei …</h2>
+        <ul class="grammar-bullets">
+          <li>Konsonantenpaaren <strong lang="fi">sk, st, tk, sp, hk</strong>: <em lang="fi">posti → postissa</em>, <em lang="fi">matka → matkalla</em>.</li>
+          <li>Vielen kurzen Lehnwörtern und Eigennamen: <em lang="fi">metro → metrossa</em>, <em lang="fi">muki → mukin</em>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Training session (shared by Vocabulary and Grammar) -->
     <main id="session-screen" class="session" hidden>
       <header class="session-header">
         <button id="stop-session" class="icon-button" type="button" aria-label="Stop training">
@@ -87,10 +461,15 @@
         <span id="session-count"></span>
       </header>
       <section class="card">
-        <h1 id="card-word" lang="fi" tabindex="-1"></h1>
+        <div class="card-front">
+          <p id="card-badge" class="card-badge" lang="de" hidden></p>
+          <h1 id="card-word" lang="fi" tabindex="-1"></h1>
+          <p id="card-clue" class="card-clue" lang="de" hidden></p>
+        </div>
         <div id="card-answer" lang="de" tabindex="-1" hidden>
           <p id="card-meaning"></p>
           <p id="card-notes"></p>
+          <p id="card-puhekieli" class="puhekieli-hint centered" lang="fi" hidden></p>
         </div>
       </section>
       <div class="session-actions">
@@ -119,10 +498,8 @@
 
     <nav id="tabs" class="tabs" aria-label="Main">
       <button type="button" data-tab="words"><span>Words</span></button>
-      <button id="add-word" class="add-button" type="button" aria-label="Add word">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-      </button>
       <button type="button" data-tab="train"><span>Train</span></button>
+      <button type="button" data-tab="grammar"><span>Grammar</span></button>
     </nav>
 
     <!-- Add or edit a word. The buttons sit at the top so the phone keyboard never covers them. -->
